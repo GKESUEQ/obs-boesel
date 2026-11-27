@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBS Bösel – Vielfalt leben. Zukunft gestalten.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .hero{height:100vh;min-height:640px;padding:0 3.2vw;display:grid;grid-template-rows:1fr auto}
+  .hero-mid{display:flex;justify-content:space-between;align-items:center;padding-top:10vh}
+  .hero h1{font-size:clamp(26px,3vw,44px);max-width:12ch}
+  .hero p{max-width:34ch;margin-top:22px;line-height:1.55;color:var(--mute);font-size:15px}
+  .stats{text-align:right;display:flex;flex-direction:column;gap:26px}
+  .stats b{display:block;font-size:clamp(40px,4.6vw,72px)}
+  .stats b sup{font-size:.35em;vertical-align:top;color:var(--accent)}
+  .hero .fit{margin-bottom:-1.4vw}
+
+  .marquee{background:var(--fg);color:var(--bg);padding:20px 0;overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:6vh 0;position:relative;z-index:2}
+  .track{display:flex;width:max-content;animation:mq 30s linear infinite}
+  .track span{font-size:clamp(28px,3.4vw,52px);padding:0 34px;display:flex;align-items:center;gap:68px;white-space:nowrap}
+  .track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  .about h2{font-size:clamp(40px,7.2vw,132px)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .facts div{padding:28px 0;border-bottom:1px solid var(--line)}
+  .facts div:nth-child(odd){border-right:1px solid var(--line);padding-right:20px}
+  .facts div:nth-child(even){padding-left:20px}
+  .facts b{display:block;font-size:clamp(44px,4.8vw,80px)}
+  .facts small{color:var(--mute)}
+
+  .hs{height:420vh;padding:0}
+  .hs .sticky{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px;display:flex;align-items:center}
+  .hs .bg-word{position:absolute;top:50%;left:0;font-size:24vw;white-space:nowrap;transform:translateY(-50%);opacity:.07;pointer-events:none;will-change:transform}
+  .hs .head{position:absolute;top:13vh;left:3.2vw;right:3.2vw;display:flex;justify-content:space-between;align-items:end;gap:20px}
+  .hs .head h2{font-size:clamp(36px,5vw,84px)}
+  .hs .head p{max-width:32ch;color:var(--mute);line-height:1.5;font-weight:400}
+  .htrack{display:flex;gap:3vw;padding:0 3.2vw 0 50vw;transform-style:preserve-3d;will-change:transform;margin-top:10vh}
+  .hc{flex:0 0 auto;width:clamp(260px,30vw,520px);aspect-ratio:4/5;border-radius:3px;overflow:hidden;position:relative;transform-style:preserve-3d;will-change:transform;background:#1a1d1b;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+  .hc img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
+  .hc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 50%)}
+  .hc .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:end;color:#fff}
+  .hc .cap h3{font-size:clamp(22px,2.2vw,36px)}
+
+  .filters{display:flex;flex-wrap:wrap;margin:6vh 0 0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .filters button{position:relative;isolation:isolate;overflow:hidden;font-family:var(--wide);font-stretch:118%;font-weight:800;font-size:13px;text-transform:uppercase;
+    padding:18px 22px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;display:flex;gap:8px;align-items:flex-start;transition:color .4s}
+  .filters button sup{font-family:var(--mono);font-size:9px;font-weight:500;opacity:.55}
+  .filters button::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:-1}
+  .filters button:hover::before,.filters button.on::before{transform:scaleY(1)}
+  .filters button:hover,.filters button.on{color:#08090a}
+  #rows{margin-top:4vh}
+
+  .card{border-radius:3px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s;display:block}
+  .card:hover{box-shadow:0 30px 60px rgba(0,0,0,.12)}
+  .card .ph{aspect-ratio:16/11;overflow:hidden;background:#0a0a0a}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+  .card:hover .ph img{transform:scale(1.06)}
+  .card .b{padding:22px;display:flex;flex-direction:column;gap:12px}
+  .card .b small{color:var(--mute)}
+  .card h3{font-size:26px;font-stretch:115%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em}
+  .card p{color:var(--mute);line-height:1.5;font-weight:400}
+
+  .pages .row h3{font-size:clamp(36px,6vw,110px)}
+  .pages .row .c{font-family:var(--mono);font-size:12px;text-transform:uppercase;max-width:30ch}
+  .pages .row .arr{font-size:clamp(28px,3vw,50px);transition:transform .5s var(--ease)}
+  .pages .row:hover .arr{transform:rotate(-45deg)}
+  .pages .row{grid-template-columns:70px 1fr auto auto}
+
+  @media (max-width:1000px){
+    .hero-mid{flex-direction:column;align-items:flex-start;gap:40px;padding-top:16vh}
+    .stats{text-align:left;flex-direction:row;gap:30px}
+    .hs .head{flex-direction:column;align-items:flex-start;gap:12px}
+    .pages .row{grid-template-columns:44px 1fr auto}
+  }
+</style>
+</head>
+<body data-sphere="on">
+<main>
+<section class="hero" id="top" data-theme="light" data-tint="#ffffff" data-name="Start">
+  <div class="hero-mid">
+    <div class="fade">
+      <h1 class="xw">Vielfalt leben. Zukunft gestalten.</h1>
+      <p>Die Oberschule in Bösel – ganztags, digital und mitten im Grünen. Startklar für mehr…</p>
+      <div class="btns"><a class="btn f" href="#schulleben">Entdecken ↓</a><a class="btn" href="service.html">Anmeldung & Service</a></div>
+    </div>
+    <div class="stats fade">
+      <div><b class="xw">~400</b><span class="mono">Schüler:innen</span></div>
+      <div><b class="xw">20<sup>+</sup></b><span class="mono">Ganztags-AGs</span></div>
+    </div>
+  </div>
+  <div class="xw fit split">OBS BÖSEL</div>
+</section>
+
+<div class="marquee xw"><div class="track" id="track">
+  <span>Umweltschule</span><span>Digitale Schule</span><span>Schule ohne Rassismus</span><span>Sportfreundliche Schule</span><span>Fobizz Schule</span><span>Lesen macht stark</span><span>TELC</span><span>Werder bewegt</span><span>Startklar für den Beruf</span>
+</div></div>
+
+<section class="about" id="about" data-theme="light" data-tint="#ffffff" data-name="Über uns">
+  <div class="label mono"><span>(01) Über uns</span><span>Oberschule · Niedersachsen</span></div>
+  <h2 class="xw rl">
+    <span class="ln"><span>Eine Schule,</span></span>
+    <span class="ln"><span class="o">die verbindet</span></span>
+    <span class="ln"><span>wie eine Kette.</span></span>
+  </h2>
+  <div class="grid2" style="margin-top:12vh">
+    <div class="rv">
+      <p class="lead">Rund 400 Schülerinnen und Schüler aus Bösel und Petersdorf, etwa 40 Lehrkräfte – und naturnahe Schulhöfe, Sportanlagen und eine eigene Sporthalle direkt nebenan.</p>
+      <div class="btns"><a class="btn f" href="ueber-uns.html">Mehr über uns →</a></div>
+    </div>
+    <div class="facts rv">
+      <div><b class="xw"><span class="count" data-to="400">0</span></b><small class="mono">Schüler:innen (ca.)</small></div>
+      <div><b class="xw"><span class="count" data-to="40">0</span></b><small class="mono">Lehrkräfte (ca.)</small></div>
+      <div><b class="xw"><span class="count" data-to="2002">0</span></b><small class="mono">Gütesiegel seit</small></div>
+      <div><b class="xw"><span class="count" data-to="8">0</span></b><small class="mono">Lernorte</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="hs" id="schulleben" data-theme="dark" data-tint="#3ddc84" data-name="Schulleben">
+  <div class="sticky">
+    <div class="bg-word xw" id="bgWord">Schulleben · Schulleben ·</div>
+    <div class="head">
+      <h2 class="xw">Schul&shy;leben</h2>
+      <p>Sport, Pausen, Projekte. Scroll weiter: die Bilder fahren in 3D an dir vorbei.</p>
+    </div>
+    <div class="htrack" id="htrack">
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2020/09/Basketballplatz.jpg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Basketball&shy;platz</h3><span class="mono">01</span></div></div>
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2022/06/Streetball.jpg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Streetball</h3><span class="mono">02</span></div></div>
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2023/02/Karate.jpg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Karate</h3><span class="mono">03</span></div></div>
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2022/07/Bild-Hedwig.jpg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Schulhund Hedwig</h3><span class="mono">04</span></div></div>
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2023/01/Kicker-WM-1.jpg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Kicker-WM</h3><span class="mono">05</span></div></div>
+      <div class="hc"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/11/IMG_4633-scaled.jpeg" alt="" loading="lazy"><div class="cap"><h3 class="xw">Gemeinschaft</h3><span class="mono">06</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ganztag" data-theme="dark" data-tint="#ffc83d" data-name="Ganztag">
+  <div class="label mono"><span>(02) Ganztagsangebote</span><span>Nachmittags 14.00 – 15.30 Uhr</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Finde</span></span><span class="ln"><span>deine AG.</span></span></h2>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">Alle</button><button data-f="Sport">Sport</button><button data-f="Kreativ">Kreativ</button><button data-f="Technik">Technik</button><button data-f="Lernen">Lernen</button><button data-f="Natur">Natur & Gesundheit</button>
+  </div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section id="aktuelles" data-theme="light" data-tint="#ffffff" data-name="Aktuelles">
+  <div class="label mono"><span>(03) Aktuelles</span><span>Schuljahr 26/27</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Neu an</span></span><span class="ln"><span>der OBS.</span></span></h2>
+  <div class="grid3" style="margin-top:8vh">
+    <a class="card tilt rv" href="https://www.obs-boesel.de/leuchtmasten" target="_blank" rel="noopener">
+      <div class="ph"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/11/IMG_1477-rotated.jpg" alt="" loading="lazy"></div>
+      <div class="b"><small class="mono">November 2026</small><h3>Neues Licht</h3><p>Neue Leuchtmasten am Basketballplatz – finanziert von der Gemeinde Bösel und dem Förderverein. Jetzt wird auch abends gespielt.</p></div>
+    </a>
+    <a class="card tilt rv" href="https://www.obs-boesel.de/volkstrauertag" target="_blank" rel="noopener">
+      <div class="ph"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/11/IMG_4626-scaled.jpeg" alt="" loading="lazy"></div>
+      <div class="b"><small class="mono">November 2026</small><h3>Volkstrauertag</h3><p>Schülerinnen und Schüler lasen bei der Gedenkfeier: Frieden beginnt bei uns, auch auf dem Schulhof.</p></div>
+    </a>
+    <a class="card tilt rv" href="schulleben.html#sozial">
+      <div class="ph"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/06/Polio-01.06.26.png" alt="" loading="lazy"></div>
+      <div class="b"><small class="mono">Sozialprojekt</small><h3>Deckel gegen Polio</h3><p>Wir sammeln Plastikdeckel für einen guten Zweck – sogar die Grundschule Wachtum hat gespendet.</p></div>
+    </a>
+  </div>
+</section>
+
+<section class="pages" data-theme="dark" data-tint="#ff5a4e" data-name="Entdecken">
+  <div class="label mono"><span>(04) Entdecken</span><span>5 Seiten</span></div>
+  <div class="rows">
+    <a class="row rv" href="ueber-uns.html"><span class="n mono">01</span><h3>Über uns</h3><span class="c">Leitbild, Team, Unterrichtszeiten</span><span class="arr">→</span></a>
+    <a class="row rv" href="schulleben.html"><span class="n mono">02</span><h3>Schulleben</h3><span class="c">8 Lernorte, Schülerfirmen, Medienscouts</span><span class="arr">→</span></a>
+    <a class="row rv" href="zukunft.html"><span class="n mono">03</span><h3>Zukunft</h3><span class="c">Berufsorientierung von Klasse 5 bis 10</span><span class="arr">→</span></a>
+    <a class="row rv" href="partner.html"><span class="n mono">04</span><h3>Partner</h3><span class="c">Sponsoren, Förderverein, Kooperationen</span><span class="arr">→</span></a>
+    <a class="row rv" href="service.html"><span class="n mono">05</span><h3>Service</h3><span class="c">Mensa, Anmeldung, Downloads</span><span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<script src="site.js"></script>
+<script>
+// marquee loop
+const tr = document.getElementById('track'); tr.innerHTML += tr.innerHTML;
+
+// AG list + filter
+const AGS = [['Tischtennis','Sport'],['Hausaufgabenbetreuung','Lernen'],['Do it yourself','Technik'],['Gesund & lecker kochen','Natur'],['Fußball','Sport'],['Schulsanitätsdienst','Natur'],['TELC','Lernen'],['Technik','Technik'],['Basketball','Sport'],['Gitarre','Kreativ'],['DAZ','Lernen'],['Malerei & Skulpturen','Kreativ'],['Rund ums Holz','Technik'],['Schulband','Kreativ'],['Licht & Ton','Technik'],['Förderklassen','Lernen'],['Schmiede AG','Technik'],['British Book Club','Lernen'],['Garten AG','Natur'],['Schach & Spiele','Lernen']];
+const rows = document.getElementById('rows');
+rows.innerHTML = AGS.map(([n,c],i)=>`<div class="row rv" data-c="${c}"><span class="n mono">${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><span class="c mono">${c}</span></div>`).join('');
+rows.querySelectorAll('.rv').forEach(observeReveal);
+document.querySelectorAll('#filters button').forEach(b => { const n = b.dataset.f === 'all' ? AGS.length : AGS.filter(a => a[1] === b.dataset.f).length; b.insertAdjacentHTML('beforeend', `<sup>${String(n).padStart(2,'0')}</sup>`); });
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  rows.querySelectorAll('.row').forEach(r => r.classList.toggle('off', b.dataset.f !== 'all' && r.dataset.c !== b.dataset.f));
+});
+
+// pinned horizontal 3D gallery
+const hs = document.querySelector('.hs'), htrack = document.getElementById('htrack'), bgWord = document.getElementById('bgWord');
+const cards = [...htrack.children], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gallery(){
+  const r = hs.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - innerHeight)));
+  htrack.style.transform = `translateX(${-p * (htrack.scrollWidth - innerWidth * .5)}px)`;
+  bgWord.style.transform = `translate(${-p * 60}vw,-50%)`;
+  if (reduce) return;
+  for (const c of cards) {
+    const b = c.getBoundingClientRect(), d = ((b.left + b.width/2) - innerWidth/2) / innerWidth;
+    c.style.transform = `rotateY(${-d*38}deg) translateZ(${-Math.abs(d)*260}px) translateY(${d*d*80}px)`;
+    c.firstElementChild.style.transform = `scale(1.15) translateX(${d*-8}%)`;
+  }
+}
+addEventListener('scroll', gallery, {passive:true}); addEventListener('resize', gallery); gallery();
+</script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

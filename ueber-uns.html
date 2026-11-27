@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Über uns – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .quote{font-size:clamp(48px,9vw,170px);margin-bottom:10vh}
+  .team .box img{border-radius:3px;aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:6px}
+  .hedwig{display:grid;grid-template-columns:1fr 1.3fr;gap:4vw;align-items:center;margin-top:10vh}
+  .hedwig img{border-radius:3px;aspect-ratio:1;object-fit:cover;width:100%}
+  .hedwig h3{font-size:clamp(40px,6vw,110px)}
+  @media (max-width:1000px){ .hedwig{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Über uns">
+  <div class="eyebrow mono fade"><span>(01) Über uns</span><span>Oberschule Bösel · seit 2011 mit Förderverein</span></div>
+  <h1 class="xw fit split">ÜBER UNS</h1>
+  <div class="intro fade">
+    <p>Wir sind eine Oberschule mitten in Bösel – mit Haupt- und Realschulzweig, Ganztag, Inklusion und einem Team, das dich bis zum Abschluss begleitet.</p>
+    <div class="jump"><a href="#zahlen">Zahlen</a><a href="#leitbild">Leitbild</a><a href="#zeiten">Unterrichtszeiten</a><a href="#team">Team</a></div>
+  </div>
+</header>
+
+<section id="zahlen" data-theme="light" data-tint="#ffffff" data-name="Zahlen">
+  <div class="label mono"><span>(A) Die Schule in Zahlen</span><span>Quelle: Schulprogramm</span></div>
+  <div class="stats4 rv">
+    <div><b class="xw">~<span class="count" data-to="400">0</span></b><small class="mono">Schülerinnen & Schüler</small></div>
+    <div><b class="xw">~<span class="count" data-to="40">0</span></b><small class="mono">Lehrkräfte</small></div>
+    <div><b class="xw"><span class="count" data-to="6">0</span></b><small class="mono">Leitziele</small></div>
+    <div><b class="xw"><span class="count" data-to="8">0</span></b><small class="mono">Bausteine im Leitbild</small></div>
+  </div>
+  <div class="grid3" style="margin-top:10vh">
+    <div class="box tilt rv"><span class="mono num">01</span><h3>Inklusion</h3><p>Gemeinsames Lernen mit ausgebildeten Förderschullehrkräften im Team.</p></div>
+    <div class="box tilt rv"><span class="mono num">02</span><h3>Ausbildungs&shy;schule</h3><p>Wir bilden Praktikant:innen und Lehramtsanwärter:innen aus – frische Ideen im Unterricht.</p></div>
+    <div class="box tilt rv"><span class="mono num">03</span><h3>Gut erreichbar</h3><p>Gute Busverbindungen nach Oldenburg, Cloppenburg und Friesoythe. BibArena, Schwimmhalle und Sporthalle direkt in der Nähe.</p></div>
+  </div>
+</section>
+
+<section id="leitbild" data-theme="dark" data-tint="#3ddc84" data-name="Leitbild">
+  <div class="label mono"><span>(B) Leitbild</span><span>Unser Ziel: optimale Förderung für alle</span></div>
+  <h2 class="xw quote rl"><span class="ln"><span>Startklar</span></span><span class="ln"><span class="o">für mehr…</span></span></h2>
+  <p class="mono muted rv" style="margin-bottom:24px">Unsere 8 Bausteine</p>
+  <div class="chips rv">
+    <span class="chip">Zivilcourage</span><span class="chip">Höflichkeit</span><span class="chip">Pünktlichkeit</span><span class="chip">Identifikation</span>
+    <span class="chip">Ehrlichkeit</span><span class="chip">Kooperation</span><span class="chip">Toleranz</span><span class="chip">Ordnung</span>
+  </div>
+  <p class="mono muted rv" style="margin:14vh 0 24px">Unsere 6 Leitziele</p>
+  <div class="rows">
+    <div class="row rv"><span class="n mono">01</span><h3>Starke Persönlichkeiten</h3><span class="c mono">Schüler</span></div>
+    <div class="row rv"><span class="n mono">02</span><h3>Gutes Schulklima</h3><span class="c mono">Schulleben</span></div>
+    <div class="row rv"><span class="n mono">03</span><h3>Professionelle Lehrkräfte</h3><span class="c mono">Team</span></div>
+    <div class="row rv"><span class="n mono">04</span><h3>Fit für die Ausbildung</h3><span class="c mono">Beruf</span></div>
+    <div class="row rv"><span class="n mono">05</span><h3>Gesundheit & Umwelt</h3><span class="c mono">Natur</span></div>
+    <div class="row rv"><span class="n mono">06</span><h3>Lernen mit digitalen Medien</h3><span class="c mono">Digital</span></div>
+  </div>
+</section>
+
+<section id="zeiten" data-theme="light" data-tint="#ffc83d" data-name="Unterrichtszeiten">
+  <div class="label mono"><span>(C) Unterrichtszeiten</span><span>Montag – Freitag</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Dein Tag</span></span><span class="ln"><span class="o">an der OBS.</span></span></h2>
+  <div class="day rv" id="day"></div>
+  <div class="nowline mono rv"><i></i><span id="nowText">…</span></div>
+  <div class="grid3" style="margin-top:10vh">
+    <div class="box rv"><span class="mono num">Doppelstunden</span><h3>90 Minuten Fokus</h3><p>Die Fächer werden grundsätzlich in Doppelstunden unterrichtet – weniger Wechsel, mehr Zeit zum Lernen.</p></div>
+    <div class="box rv"><span class="mono num">Ab Klasse 7</span><h3>Haupt- & Realschul&shy;zweig</h3><p>Ab Jahrgang 7 lernst du in schulformbezogenen Klassen.</p></div>
+    <div class="box rv"><span class="mono num">Nachmittags</span><h3>Du entscheidest</h3><p>Der Nachmittag (14.00 – 15.30 Uhr) ist freiwillig – du wählst deine AGs zu Beginn jedes Halbjahres. <a href="index.html#ganztag" style="text-decoration:underline">Zu den AGs →</a></p></div>
+  </div>
+</section>
+
+<section id="team" data-theme="dark" data-tint="#50dcff" data-name="Team">
+  <div class="label mono"><span>(D) Team</span><span>Menschen, die für dich da sind</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Wir sind</span></span><span class="ln"><span>für dich da.</span></span></h2>
+  <div class="grid3 team" style="margin-top:8vh">
+    <div class="box tilt rv"><img src="https://www.obs-boesel.de/wp-content/uploads/2019/06/beratungsteam-400x300.jpg" alt="Beratungsteam" loading="lazy"><h3>Beratungs&shy;team</h3><p>Vertrauenslehrerin, Schulsozialarbeiterin und Beratungslehrerin. Freiwillig, unabhängig und vertraulich.</p></div>
+    <div class="box tilt rv"><span class="mono num">Schulleitung</span><h3>Arend Arends</h3><p>Schulleiter der Oberschule Bösel – und Mitglied im Vorstand des Fördervereins.</p><ul><li>Sekretariat</li><li>Schulverwaltung</li></ul></div>
+    <div class="box tilt rv"><span class="mono num">Schüler:innen</span><h3>Schul&shy;sprecher</h3><p>Zwei gewählte Schulsprecher vertreten die Interessen aller Schüler:innen gegenüber Lehrkräften, Schulleitung und Eltern. Jedes Jahr neu gewählt.</p></div>
+    <div class="box tilt rv"><span class="mono num">Hinter den Kulissen</span><h3>Mitarbeiter</h3><ul><li>Hausmeister</li><li>Mensa-Team</li><li>Schulsozialpädagogin</li><li>Reinigungskräfte</li></ul></div>
+    <div class="box tilt rv"><span class="mono num">Digital</span><h3>Medien&shy;scouts</h3><p>Schüler:innen helfen bei Problemen im Netz: Klassenchats, Cybermobbing, Datenschutz. <a href="schulleben.html#medienscouts" style="text-decoration:underline">Mehr →</a></p></div>
+    <div class="box tilt rv"><span class="mono num">Kontakt</span><h3>Sprich uns an</h3><p>04494 / 919 613<br>obs-boesel@obs-boesel.de</p></div>
+  </div>
+  <div class="hedwig">
+    <img class="rv" src="https://www.obs-boesel.de/wp-content/uploads/2022/07/Bild-Hedwig.jpg" alt="Schulhund Hedwig" loading="lazy">
+    <div class="rv">
+      <span class="mono muted">Teammitglied mit vier Pfoten</span>
+      <h3 class="xw" style="margin:16px 0 24px">Schulhund<br><span class="o">Hedwig</span></h3>
+      <p class="lead muted">Hedwig ist Teil unseres Ganztagsangebots – und sorgt für gute Laune in den Pausen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="site.js"></script>
+<script>
+// live bell schedule: 7:50 – 15:30
+const SLOTS = [['07:50','09:20','1./2. Std','lesson'],['09:20','09:45','P','brk'],['09:45','11:15','3./4. Std','lesson'],['11:15','11:40','P','brk'],['11:40','13:10','5./6. Std','lesson'],['13:10','14:00','Mittag',''],['14:00','15:30','7./8. Std · AGs','lesson']];
+const m = s => { const [h, mi] = s.split(':').map(Number); return h * 60 + mi; };
+const START = m('07:50'), END = m('15:30'), SPAN = END - START;
+const day = document.getElementById('day');
+day.innerHTML = SLOTS.map(([a,b,n,c]) => `<div class="blk ${c}" style="left:${(m(a)-START)/SPAN*100}%;width:${(m(b)-m(a))/SPAN*100}%"><b>${n}</b><small>${a.replace(':','.')}–${b.replace(':','.')}</small></div>`).join('') + '<div class="now" id="now"></div>';
+function tick(){
+  const d = new Date(), t = d.getHours() * 60 + d.getMinutes(), now = document.getElementById('now'), txt = document.getElementById('nowText');
+  const wk = d.getDay() >= 1 && d.getDay() <= 5;
+  if (wk && t >= START && t <= END) {
+    now.style.display = 'block'; now.style.left = ((t - START) / SPAN * 100) + '%';
+    now.dataset.t = d.toTimeString().slice(0,5);
+    const s = SLOTS.find(([a,b]) => t >= m(a) && t < m(b));
+    txt.textContent = 'Jetzt gerade: ' + (s ? (s[3] === 'brk' ? 'Pause' : s[2]) : 'Schulschluss');
+  } else { now.style.display = 'none'; txt.textContent = wk && t < START ? 'Gleich geht’s los – Unterrichtsbeginn 7.50 Uhr' : 'Gerade kein Unterricht – bis bald!'; }
+}
+tick(); setInterval(tick, 30000);
+</script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

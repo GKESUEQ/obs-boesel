@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner & Sponsoren – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .fv{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start}
+  .fv .photo{border-radius:3px;overflow:hidden;position:sticky;top:14vh}
+  .fv .photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .fv .motto{font-size:clamp(28px,3.2vw,56px);line-height:.95;margin:4vh 0}
+  .gave{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:4vh}
+  .gave div{padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;font-stretch:110%;display:flex;gap:14px;align-items:center}
+  .gave div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .mq2{overflow:hidden;padding:4vh 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10vh}
+  .mq2 .t{display:flex;width:max-content;animation:mq 40s linear infinite}
+  .mq2 span{font-size:clamp(40px,6vw,100px);padding:0 4vw;white-space:nowrap}
+  .mq2 span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media (max-width:1000px){ .fv{grid-template-columns:1fr} .fv .photo{position:relative;top:0} }
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Partner">
+  <div class="eyebrow mono fade"><span>(04) Partner & Sponsoren</span><span>Gemeinsam stärker</span></div>
+  <h1 class="xw fit split">PARTNER</h1>
+  <div class="intro fade">
+    <p>Ohne sie ginge vieles nicht: Unser Förderverein, die Gemeinde Bösel, Betriebe, Krankenkassen, Banken und Schulen aus der Region unterstützen die OBS.</p>
+    <div class="jump"><a href="#foerderverein">Förderverein</a><a href="#partner">Alle Partner</a><a href="#mitmachen">Partner werden</a></div>
+  </div>
+</header>
+
+<section id="foerderverein" data-theme="dark" data-tint="#3ddc84" data-name="Förderverein">
+  <div class="label mono"><span>(A) Förderverein</span><span>Gegründet am 25.11.2011</span></div>
+  <div class="fv">
+    <div class="photo rv"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/04/IMG_7080-D-scaled-600x400.jpg" alt="Förderverein" loading="lazy"></div>
+    <div>
+      <h2 class="xw big rl"><span class="ln"><span>Förder&shy;</span></span><span class="ln"><span class="o">verein.</span></span></h2>
+      <p class="motto xw rv">„Schule ist so gut, wie wir sie fordern und fördern!“</p>
+      <p class="lead muted rv">Seit 15 Jahren sammelt der Förderverein Geld für alles, was den Schulalltag besser macht. Zuletzt: die neuen Leuchtmasten am Basketballplatz – gemeinsam mit der Gemeinde Bösel.</p>
+      <p class="mono muted rv" style="margin-top:6vh">Das hat der Förderverein schon möglich gemacht</p>
+      <div class="gave rv">
+        <div>Schulplaner</div><div>Kicker & Air-Hockey</div>
+        <div>Sitzbänke</div><div>Bewegte Pause</div>
+        <div>Bücher für die Bücherei</div><div>Laptops für Laptopklassen</div>
+        <div>Klarinetten & Saxophone</div><div>Keyboards</div>
+        <div>Zuschüsse für Klassenfahrten</div><div>Leuchtmasten Basketball</div>
+      </div>
+      <div class="btns"><a class="btn f" href="https://www.obs-boesel.de/wp-content/uploads/2019/06/Beitrittserklärung-Förderverein.pdf" target="_blank" rel="noopener">Mitglied werden (PDF) ↗</a><a class="btn" href="https://www.obs-boesel.de/foerderverein/" target="_blank" rel="noopener">Mehr Infos ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="partner" data-theme="light" data-tint="#ff5a4e" data-name="Partner">
+  <div class="label mono"><span>(B) Partner & Kooperationen</span><span id="pcount"></span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Unsere</span></span><span class="ln"><span class="o">Partner.</span></span></h2>
+  <div class="logos rv" id="logos" style="margin-top:8vh"></div>
+  <div class="mq2 xw"><div class="t" id="mq2"></div></div>
+</section>
+
+<section id="mitmachen" data-theme="dark" data-tint="#ffc83d" data-name="Partner werden">
+  <div class="cta rv">
+    <h2 class="xw">Partner<br>werden?</h2>
+    <div>
+      <p style="opacity:.7;line-height:1.6;margin-bottom:10px">Ihr Betrieb möchte Praktikumsplätze anbieten, ein Projekt unterstützen oder bei der Berufsmesse dabei sein? Wir freuen uns auf Sie!</p>
+      <div class="btns"><a class="btn f" href="mailto:obs-boesel@obs-boesel.de?subject=Partnerschaft%20mit%20der%20OBS%20B%C3%B6sel">E-Mail schreiben</a><a class="btn" href="tel:+494494919613">04494 / 919 613</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const U = 'https://www.obs-boesel.de/wp-content/uploads/';
+const PARTNERS = [
+  ['Werder bewegt','CSR-Partner · Sport', U+'2019/03/CSR-Partner_Lebenslang_aktiv_hoch_3D-300x235.jpg'],
+  ['Gemeinde Bösel','Leuchtmasten Basketballplatz', ''],
+  ['Agentur für Arbeit','Berufsberatung', U+'2019/03/Bundesagentur.png'],
+  ['AOK','Bewerbungstraining', U+'2019/02/aok_final.png'],
+  ['OLB','Bewerbungstraining', U+'2019/03/olb.png'],
+  ['LzO','Bewerbungstraining', ''],
+  ['Barmer','Bewerbungstraining', ''],
+  ['Moorgut Kartzfehn','Projekt „Zukunft“ · Kl. 8', U+'2019/03/karzfehn.png'],
+  ['BBS Friesoythe','Kooperation seit 2016', ''],
+  ['BBS Rostrup','Bau-ABC', ''],
+  ['Baskets4Life','Sport', U+'2022/09/Baskets4Life-e1664362830468.png'],
+  ['St. Martin Schule','Schule in Bösel', U+'2019/03/st_martin_schule_boesel_logo-e1610829174408.png'],
+  ['Soeste-Schule','Kooperation', U+'2019/03/soeste-schule.png'],
+  ['Förderverein OBS','Seit 2011', U+'2023/03/Logo2022-01-Foerderverein-724x1024.jpg'],
+  ['Grundschule Wachtum','Deckel gegen Polio', ''],
+  ['UNICEF','Spendenpartner', U+'2023/05/unicef.jpg'],
+];
+const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0,3).toUpperCase();
+document.getElementById('logos').innerHTML = PARTNERS.map(([n,t,img]) => `
+  <div class="logo tilt">
+    <div class="plate">${img ? `<img src="${img}" alt="${n}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'xw',textContent:'${initials(n)}',style:'font-size:40px;color:#0a0a0a'}))">` : `<b class="xw" style="font-size:40px;color:#0a0a0a">${initials(n)}</b>`}</div>
+    <div><div class="nm">${n}</div><small class="mono">${t}</small></div>
+  </div>`).join('');
+document.getElementById('pcount').textContent = PARTNERS.length + ' Partner';
+const mq = document.getElementById('mq2');
+mq.innerHTML = PARTNERS.map(p => `<span>${p[0]}</span>`).join('');
+mq.innerHTML += mq.innerHTML;
+</script>
+<script src="site.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

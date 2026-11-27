@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .price{font-size:clamp(100px,18vw,340px);line-height:.8}
+  .price small{font-size:.25em;vertical-align:top;color:var(--accent)}
+  .plan{border-radius:3px;overflow:hidden;border:1px solid var(--line);display:block;transition:transform .5s var(--ease)}
+  .plan img{width:100%;max-height:70vh;object-fit:cover;object-position:top;background:#fff}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .steps div{counter-increment:s;padding:22px 0 22px 70px;border-bottom:1px solid var(--line);position:relative;line-height:1.5;font-weight:500}
+  .steps div::before{content:"0" counter(s);position:absolute;left:0;top:22px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+  a.row{cursor:pointer}
+  a.row .arr{font-size:28px;transition:transform .4s var(--ease)}
+  a.row:hover .arr{transform:translateY(4px)}
+  details{border-bottom:1px solid var(--line)}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:clamp(22px,2.6vw,42px);font-stretch:118%;font-weight:850;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+  details summary::-webkit-details-marker{display:none}
+  details summary i{font-style:normal;font-size:30px;transition:transform .4s var(--ease);flex:none}
+  details[open] summary i{transform:rotate(45deg)}
+  details p{padding:0 0 28px;max-width:70ch;color:var(--mute);line-height:1.65;font-weight:400;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Service">
+  <div class="eyebrow mono fade"><span>(05) Service</span><span>Für Schüler:innen & Eltern</span></div>
+  <h1 class="xw fit split">SERVICE</h1>
+  <div class="intro fade">
+    <p>Mensa, Anmeldung, Bücherausleihe, Formulare und Termine – alles, was du im Schulalltag brauchst, auf einen Blick.</p>
+    <div class="jump"><a href="#mensa">Mensa</a><a href="#anmeldung">Anmeldung</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a></div>
+  </div>
+</header>
+
+<section id="mensa" data-theme="dark" data-tint="#ffc83d" data-name="Mensa">
+  <div class="label mono"><span>(A) Mensa</span><span>Montag – Donnerstag · 2 Gerichte zur Wahl</span></div>
+  <div class="grid2" style="align-items:end">
+    <div class="price xw rv"><span class="count" data-to="3.60">0</span><small>€</small></div>
+    <div class="rv">
+      <p class="lead">kostet ein warmes Mittagessen in unserer Mensa. Mit dem Bildungs- und Teilhabepaket (BuT) werden die Kosten übernommen.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10vh">
+    <div class="rv">
+      <p class="mono muted" style="margin-bottom:20px">So bestellst du</p>
+      <div class="steps">
+        <div>Jeden Donnerstag in der 2. großen Pause zur Mensa gehen.</div>
+        <div>Essen für die nächste Woche aussuchen – zwei Gerichte pro Tag stehen zur Wahl.</div>
+        <div>Direkt vor Ort bar bezahlen.</div>
+        <div>Mit BuT: Bescheid einmal im Sekretariat abgeben, dann ganz normal bestellen.</div>
+      </div>
+    </div>
+    <a class="plan tilt rv" href="https://www.obs-boesel.de/wp-content/uploads/2026/10/Nov-26.jpg" target="_blank" rel="noopener">
+      <img src="https://www.obs-boesel.de/wp-content/uploads/2026/10/Nov-26.jpg" alt="Speiseplan November 2026" loading="lazy">
+      <div class="box" style="border-radius:0;border:0"><span class="mono num">Speiseplan</span><h3>November 2026 ↗</h3></div>
+    </a>
+  </div>
+</section>
+
+<section id="anmeldung" data-theme="light" data-tint="#3ddc84" data-name="Anmeldung">
+  <div class="label mono"><span>(B) Schulanmeldung & Bücherausleihe</span><span>Schuljahr 2026/27</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Willkommen</span></span><span class="ln"><span class="o">an der OBS.</span></span></h2>
+  <div class="grid3" style="margin-top:8vh">
+    <div class="box tilt rv"><span class="mono num">Klasse 5</span><h3>Neu an der Schule</h3><ul><li>Schüleraufnahmebogen 2026</li><li>Checkliste Anmeldung (verschiedene Sprachen)</li><li>Liste der Unterrichtsmaterialien</li></ul></div>
+    <div class="box tilt rv"><span class="mono num">Klasse 6–10</span><h3>Wechsel zu uns</h3><ul><li>Schüleraufnahmebogen 2026</li><li>Checkliste Anmeldung Klasse 6–10</li><li>Anmeldung Klasse 10H</li></ul></div>
+    <div class="box tilt rv"><span class="mono num">Alle Klassen</span><h3>Bücher&shy;ausleihe</h3><ul><li>Elternbrief zur entgeltlichen Ausleihe</li><li>Leihlisten je Klasse (HS & RS)</li></ul></div>
+  </div>
+  <div class="btns rv"><a class="btn f" href="https://www.obs-boesel.de/schulbuchausleihe-sj-21-22/" target="_blank" rel="noopener">Alle Unterlagen ↗</a><a class="btn" href="tel:+494494919613">Fragen? 04494 / 919 613</a></div>
+</section>
+
+<section id="downloads" data-theme="dark" data-tint="#50dcff" data-name="Downloads">
+  <div class="label mono"><span>(C) Downloads</span><span>Formulare als PDF</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Formulare.</span></span></h2>
+  <div class="rows" style="margin-top:8vh">
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">01</span><h3>Betriebspraktikum</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">02</span><h3>Unterrichtsbefreiung</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">03</span><h3>Französisch-Anmeldung</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">04</span><h3>Schüler helfen Schülern</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">05</span><h3>Freiwillig wiederholen</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener"><span class="n mono">06</span><h3>Girls’ Day & Boys’ Day</h3><span class="arr">↓</span></a>
+    <a class="row rv" href="https://www.obs-boesel.de/wp-content/uploads/2019/06/Beitrittserklärung-Förderverein.pdf" target="_blank" rel="noopener"><span class="n mono">07</span><h3>Förderverein beitreten</h3><span class="arr">↓</span></a>
+  </div>
+</section>
+
+<section id="faq" data-theme="light" data-tint="#ffffff" data-name="FAQ">
+  <div class="label mono"><span>(D) Häufige Fragen</span><span>Kurz & knapp</span></div>
+  <h2 class="xw big rl" style="margin-bottom:8vh"><span class="ln"><span>Fragen?</span></span></h2>
+  <div style="border-top:1px solid var(--line)" class="rv">
+    <details><summary>Wann beginnt der Unterricht?<i>+</i></summary><p>Um 7.50 Uhr. Der Vormittag endet um 13.10 Uhr, der freiwillige Nachmittag geht von 14.00 bis 15.30 Uhr. <a href="ueber-uns.html#zeiten" style="text-decoration:underline">Alle Zeiten →</a></p></details>
+    <details><summary>Wo sehe ich Termine?<i>+</i></summary><p>Alle Termine stehen im IServ-Kalender. Logge dich mit deinem IServ-Account ein. <a href="https://boeschu.de/iserv/login" target="_blank" rel="noopener" style="text-decoration:underline">Zu IServ ↗</a></p></details>
+    <details><summary>Ich habe ein Problem – wer hilft?<i>+</i></summary><p>Das Beratungsteam (Vertrauenslehrerin, Schulsozialarbeiterin, Beratungslehrerin) ist für dich da – freiwillig und vertraulich. Bei Ärger im Netz helfen die Medienscouts (Raum 408, dienstags in der 1. Pause).</p></details>
+    <details><summary>Gibt es Nachteilsausgleich?<i>+</i></summary><p>Ja, die Schule informiert über Nachteilsausgleich und Notenschutz. Sprich die Klassenleitung oder das Sekretariat an.</p></details>
+    <details><summary>Wie werde ich Mitglied im Förderverein?<i>+</i></summary><p>Einfach die Beitrittserklärung ausfüllen und abgeben. <a href="partner.html#foerderverein" style="text-decoration:underline">Mehr zum Förderverein →</a></p></details>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

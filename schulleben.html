@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schulleben – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .firm{display:grid;grid-template-columns:auto 1fr;gap:3vw;align-items:start;padding:5vh 0;border-bottom:1px solid var(--line)}
+  .firm .idx{font-size:clamp(60px,8vw,150px);color:transparent;-webkit-text-stroke:1.5px var(--fg);line-height:.8}
+  .firm h3{font-size:clamp(34px,5vw,90px);margin-bottom:18px}
+  .firm p{max-width:60ch;color:var(--mute);line-height:1.6;font-weight:400}
+  .firm .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .firm .tags span{font-family:var(--mono);font-size:11px;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--accent)}
+  .ms-card{border-radius:3px;padding:6vh 4vw;background:var(--fg);color:var(--bg)}
+  .ms-card .bigt{font-size:clamp(48px,7vw,130px)}
+  .ms-card .room{display:flex;gap:30px;flex-wrap:wrap;margin-top:5vh}
+  .ms-card .room div{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:14px;min-width:180px}
+  .ms-card .room small{opacity:.6;display:block;margin-bottom:6px}
+  .ms-card .room b{font-size:22px;font-stretch:115%}
+  .money{font-size:clamp(80px,14vw,260px)}
+  .sozial img{border-radius:3px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:8px;background:#fff}
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Schulleben">
+  <div class="eyebrow mono fade"><span>(02) Schulleben</span><span>Lernen, Pause, Projekte</span></div>
+  <h1 class="xw fit split">SCHULLEBEN</h1>
+  <div class="intro fade">
+    <p>Acht besondere Orte, zwei echte Schülerfirmen, Medienscouts und Sozialprojekte – an der OBS passiert mehr als Unterricht.</p>
+    <div class="jump"><a href="#orte">8 Orte</a><a href="#firmen">Schülerfirmen</a><a href="#medienscouts">Medienscouts</a><a href="#digital">Digital</a><a href="#sozial">Sozialprojekte</a></div>
+  </div>
+</header>
+
+<section id="orte" data-theme="dark" data-tint="#3ddc84" data-name="8 Orte">
+  <div class="label mono"><span>(A) Orte</span><span>Scroll – die Karten stapeln sich</span></div>
+  <h2 class="xw big rl" style="margin-bottom:10vh"><span class="ln"><span>8 Orte,</span></span><span class="ln"><span class="o">1 Schule.</span></span></h2>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section id="firmen" data-theme="light" data-tint="#ffc83d" data-name="Schülerfirmen">
+  <div class="label mono"><span>(B) Schülerfirmen</span><span>Von Schüler:innen geführt</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Echte Firmen.</span></span><span class="ln"><span class="o">Echte Jobs.</span></span></h2>
+  <div style="margin-top:8vh;border-top:1px solid var(--line)">
+    <div class="firm rv"><span class="idx xw">01</span><div><h3 class="xw">Pausen&shy;schmaus</h3><p>Betreibt den Schulkiosk und bietet in der Mensa ein gesundes Klassenfrühstück an. Hier lernst du, wie ein Betrieb wirklich läuft – mit mehrfach ausgezeichneter Arbeit.</p><div class="tags"><span>Einkauf</span><span>Verkauf</span><span>Mensa-Dienst</span><span>Essensmarken</span><span>Bestellung</span><span>Finanzen</span></div></div></div>
+    <div class="firm rv"><span class="idx xw">02</span><div><h3 class="xw">Online Buy & Sell</h3><p>Für die Klassen 8–10: entwirft und verkauft Schulkleidung und Taschen mit OBS-Logo – gedruckt von einer Partnerfirma in Bösel. Auch die Abschluss-Hoodies und Shirts kommen von hier.</p><div class="tags"><span>Design</span><span>Word</span><span>Excel</span><span>GIMP</span><span>IServ</span></div></div></div>
+    <div class="firm rv"><span class="idx xw">03</span><div><h3 class="xw">Stifte&shy;meister</h3><p>Unsere neueste Schülerfirma. Mehr Infos folgen bald!</p><div class="tags"><span>Neu</span></div></div></div>
+  </div>
+</section>
+
+<section id="medienscouts" data-theme="dark" data-tint="#50dcff" data-name="Medienscouts">
+  <div class="label mono"><span>(C) Medienscouts</span><span>Ein Jahr ausgebildet</span></div>
+  <div class="ms-card rv">
+    <h2 class="xw bigt">Ärger im<br>Klassenchat?</h2>
+    <p class="lead" style="margin-top:4vh;opacity:.75">Unsere Medienscouts helfen bei Problemen mit Social Media, Gaming, Apps, Klassenchats und Datenschutz – von Schüler:innen für Schüler:innen.</p>
+    <div class="room mono">
+      <div><small>Sprechstunde</small><b>Dienstag · 1. Pause</b></div>
+      <div><small>Raum</small><b>408</b></div>
+      <div><small>E-Mail</small><b>obs.medienscouts@boeschu.de</b></div>
+    </div>
+  </div>
+  <div class="grid4" style="margin-top:6vh">
+    <div class="box tilt rv"><span class="mono num">01</span><h3>Beratung</h3><p>Persönlich und nach Termin.</p></div>
+    <div class="box tilt rv"><span class="mono num">02</span><h3>Klassen&shy;besuche</h3><p>Themen wie WhatsApp, Cybergrooming und Cybermobbing.</p></div>
+    <div class="box tilt rv"><span class="mono num">03</span><h3>Medien&shy;parcours</h3><p>Zwei Tage für die 5. Klassen.</p></div>
+    <div class="box tilt rv"><span class="mono num">04</span><h3>Podcast</h3><p>Jeden Monat auf dem WhatsApp-Kanal und Instagram.</p></div>
+  </div>
+</section>
+
+<section id="digital" data-theme="light" data-tint="#ffffff" data-name="Digitales Lernen">
+  <div class="label mono"><span>(D) Digitales Lernen</span><span>Digitale Schule · Fobizz Schule</span></div>
+  <div class="grid2">
+    <h2 class="xw big rl"><span class="ln"><span>Digital</span></span><span class="ln"><span class="o">aber</span></span><span class="ln"><span>richtig.</span></span></h2>
+    <div class="rv"><p class="lead">Medienkompetenz ist eine Schlüsselqualifikation. Wir arbeiten mit den sechs Kompetenzbereichen der KMK – Lehrkräfte sind dabei Lernbegleiter.</p></div>
+  </div>
+  <div class="rows" style="margin-top:8vh">
+    <div class="row rv"><span class="n mono">01</span><h3>Suchen & Speichern</h3><span class="c mono">Infos finden</span></div>
+    <div class="row rv"><span class="n mono">02</span><h3>Kommunizieren</h3><span class="c mono">Zusammenarbeiten</span></div>
+    <div class="row rv"><span class="n mono">03</span><h3>Produzieren</h3><span class="c mono">Präsentieren</span></div>
+    <div class="row rv"><span class="n mono">04</span><h3>Schützen</h3><span class="c mono">Sicher handeln</span></div>
+    <div class="row rv"><span class="n mono">05</span><h3>Problemlösen</h3><span class="c mono">Handeln</span></div>
+    <div class="row rv"><span class="n mono">06</span><h3>Analysieren</h3><span class="c mono">Reflektieren</span></div>
+  </div>
+</section>
+
+<section id="sozial" data-theme="dark" data-tint="#ff5a4e" data-name="Sozialprojekte">
+  <div class="label mono"><span>(E) Sozialprojekte</span><span>Wir helfen mit</span></div>
+  <div class="grid2" style="align-items:end">
+    <div class="money xw rv"><span class="count" data-to="321">0</span>€</div>
+    <p class="lead rv">So viel haben die 6. Klassen und der WPK Französisch am Tag der offenen Tür mit Waffeln, Crêpes und Cocktails gesammelt – gespendet an UNICEF.</p>
+  </div>
+  <div class="grid3 sozial" style="margin-top:10vh">
+    <div class="box tilt rv"><img src="https://www.obs-boesel.de/wp-content/uploads/2023/05/unicef.jpg" alt="" loading="lazy"><h3>UNICEF</h3><p>Spendenaktion am Tag der offenen Tür.</p></div>
+    <div class="box tilt rv"><img src="https://www.obs-boesel.de/wp-content/uploads/2026/06/Polio-01.06.26.png" alt="" loading="lazy" style="object-fit:contain"><h3>Deckel gegen Polio</h3><p>Wir sammeln Plastikdeckel – unterstützt sogar von der Grundschule Wachtum.</p></div>
+    <div class="box tilt rv"><span class="mono num">Pfand</span><h3>Kinder helfen Kinder</h3><p>Pfandflaschen-Aktion: eine faire Chance für jedes Kind.</p><div class="btns"><a class="btn" href="https://www.obs-boesel.de/wp-content/uploads/2022/11/Eine-faire-Chance-fuer-jedes-Kind.pdf" target="_blank" rel="noopener">Infos (PDF) ↗</a></div></div>
+  </div>
+</section>
+</main>
+
+<script>
+// build the 8 stacking cards before site.js wires up the scroll effects
+const ORTE = [
+  ['Pausenhalle','obs_51.jpg','Zwei Hallen mit Infotafeln, Bänken zum Lernen und Kickertischen von unserer Schülerfirma. Die große Halle hat eine Bühne für Veranstaltungen.'],
+  ['Ruhezone','obs_55.jpg','Kunstobjekte und Entspannung. Im Schulgarten gibt es ein Schmetterlingsbeet, Nisthilfen und ein Insektenhotel – gepflegt von der Garten-AG.'],
+  ['BIB-Arena','bib1.jpg','Die Sporthalle direkt am Schulgelände: Zwei Klassen können gleichzeitig Sport machen. Moderne Technik für Events inklusive.'],
+  ['Schüler&shy;bücherei','buecherei.jpg','Von Schüler:innen geführt: Bücher ausleihen, in der Pause lesen, Geschichten und Sachbücher entdecken.'],
+  ['Mensa & Kiosk','mensa.jpg','Mittagstisch für 3,60 €, dazu Snacks am Kiosk. Bestellt wird donnerstags für die nächste Woche.'],
+  ['Technik & Werken','werken.jpg','Moderne Werkräume und praktischer Unterricht – bis hin zum echten Motorblock als Lernobjekt.'],
+  ['Informatik','IMG_3769.jpg','Moderne IT-Ausstattung für den Start ins digitale Zeitalter.'],
+  ['Musik & Bühne','musik.jpg','Musikraum mit vielen Instrumenten und eine Bühne für Theater und Veranstaltungen.'],
+];
+document.getElementById('stack').innerHTML = ORTE.map(([n,img,t],i) => `
+  <article class="sc">
+    <div class="img"><img src="https://www.obs-boesel.de/wp-content/uploads/2019/03/${img}" alt="" loading="lazy"></div>
+    <div class="txt"><span class="mono" style="color:#3ddc84">Ort ${String(i+1).padStart(2,'0')} / 08</span><h3 class="xw">${n}</h3><p>${t}</p></div>
+    <div class="shade"></div>
+  </article>`).join('');
+</script>
+<script src="site.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

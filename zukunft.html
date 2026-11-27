@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zukunft & Beruf – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  .seal{display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+  .seal .ring{width:clamp(200px,24vw,380px);aspect-ratio:1;border-radius:50%;border:2px solid var(--fg);display:grid;place-items:center;position:relative;animation:spin 30s linear infinite}
+  .seal .ring svg{position:absolute;inset:0;width:100%;height:100%}
+  .seal .ring b{font-size:clamp(50px,6vw,100px);animation:spin 30s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .prof{min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+  .prof h3{font-size:clamp(26px,2.6vw,44px)!important}
+  @media (max-width:1000px){ .seal{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Zukunft">
+  <div class="eyebrow mono fade"><span>(03) Zukunft & Beruf</span><span>Startklar für den Beruf</span></div>
+  <h1 class="xw fit split">ZUKUNFT</h1>
+  <div class="intro fade">
+    <p>Berufsorientierung läuft bei uns durch alle Fächer – von Klasse 5 bis zum Abschluss. Mit Praktika, Messen, Bewerbungstraining und starken Partnern.</p>
+    <div class="jump"><a href="#weg">Dein Weg</a><a href="#profile">Profile</a><a href="#siegel">Gütesiegel</a><a href="#praktikum">Praktikum</a></div>
+  </div>
+</header>
+
+<section id="weg" data-theme="dark" data-tint="#ffc83d" data-name="Dein Weg">
+  <div class="label mono"><span>(A) Dein Weg</span><span>Klasse 5 → 10</span></div>
+  <h2 class="xw big rl" style="margin-bottom:12vh"><span class="ln"><span>Schritt</span></span><span class="ln"><span class="o">für Schritt.</span></span></h2>
+  <div class="tl">
+    <div class="prog"></div>
+    <div class="tli rv"><span class="yr xw">5</span><span class="dot"></span><div><h3>Berufswahlpass</h3><p>Jede:r bekommt in Klasse 5 einen Berufswahlpass. Darin wird alles festgehalten, was du bis zum Abschluss zur Berufsorientierung machst.</p></div></div>
+    <div class="tli rv"><span class="yr xw">7</span><span class="dot"></span><div><h3>Erste Projekte</h3><p>Ab Klasse 7 starten die ersten Projekte. Alle zwei Jahre gibt es den Berufswahlparcours – Betriebe zum Ausprobieren.</p></div></div>
+    <div class="tli rv"><span class="yr xw">8</span><span class="dot"></span><div><h3>BBS & Projekt „Zukunft“</h3><p>Im Hauptschulzweig: ein Halbjahr lang einen Tag pro Woche Module an der BBS Friesoythe. Dazu das Projekt „Zukunft“ mit Moorgut Kartzfehn.</p></div></div>
+    <div class="tli rv"><span class="yr xw">9</span><span class="dot"></span><div><h3>1. Betriebspraktikum</h3><p>Zwei Wochen im echten Betrieb – plus Betriebserkundungen, Bewerbungstraining und Berufsmessen.</p></div></div>
+    <div class="tli rv"><span class="yr xw">10</span><span class="dot"></span><div><h3>2. Praktikum & Abschluss</h3><p>Noch einmal zwei Wochen Praxis. Dann: startklar für Ausbildung oder weiterführende Schule.</p></div></div>
+  </div>
+</section>
+
+<section id="profile" data-theme="light" data-tint="#3ddc84" data-name="Profile">
+  <div class="label mono"><span>(B) Realschul-Profile</span><span>Wähle deinen Schwerpunkt</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>4 Profile.</span></span></h2>
+  <div class="grid4" style="margin-top:8vh">
+    <div class="box tilt rv prof"><span class="mono num">01</span><h3>Wirtschaft</h3><p>Wie funktionieren Unternehmen und Märkte?</p></div>
+    <div class="box tilt rv prof"><span class="mono num">02</span><h3>Gesundheit & Soziales</h3><p>Für alle, die mit Menschen arbeiten wollen.</p></div>
+    <div class="box tilt rv prof"><span class="mono num">03</span><h3>Technik</h3><p>Bauen, tüfteln, verstehen.</p></div>
+    <div class="box tilt rv prof"><span class="mono num">04</span><h3>Französisch</h3><p>Eine zweite Fremdsprache für mehr Möglichkeiten.</p></div>
+  </div>
+  <p class="mono muted rv" style="margin:12vh 0 24px">Messen & Termine</p>
+  <div class="rows">
+    <div class="row rv"><span class="n mono">01</span><h3>JBB Bösel-Friesoythe</h3><span class="c mono">Berufsmesse</span></div>
+    <div class="row rv"><span class="n mono">02</span><h3>Jobmesse Vechta-Cloppenburg</h3><span class="c mono">Berufsmesse</span></div>
+    <div class="row rv"><span class="n mono">03</span><h3>Vocatium Oldenburg</h3><span class="c mono">Fachmesse</span></div>
+    <div class="row rv"><span class="n mono">04</span><h3>Bau-ABC Rostrup</h3><span class="c mono">BBS Rostrup</span></div>
+    <div class="row rv"><span class="n mono">05</span><h3>Praktikumsbörse</h3><span class="c mono">an der OBS</span></div>
+  </div>
+  <p class="mono muted rv" style="margin:12vh 0 24px">Nachmittags-Angebote für deinen Beruf</p>
+  <div class="chips rv"><span class="chip">Schweißlehrgang</span><span class="chip">Holz-AG</span><span class="chip">Licht & Ton</span><span class="chip">Garten-AG</span><span class="chip">Technik-AG</span><span class="chip">Pimp my school</span></div>
+</section>
+
+<section id="siegel" data-theme="dark" data-tint="#50dcff" data-name="Gütesiegel">
+  <div class="label mono"><span>(C) Gütesiegel</span><span>„Startklar für den Beruf“</span></div>
+  <div class="seal">
+    <div class="ring rv">
+      <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+        <text font-family="JetBrains Mono" font-size="11" letter-spacing="4" fill="currentColor"><textPath href="#c">STARTKLAR FÜR DEN BERUF · GÜTESIEGEL · OBS BÖSEL · </textPath></text></svg>
+      <b class="xw">2002</b>
+    </div>
+    <div class="rv">
+      <h2 class="xw" style="font-size:clamp(40px,6vw,110px)">Seit 2002<br><span class="o">dabei.</span></h2>
+      <p class="lead muted" style="margin-top:4vh">Die OBS trägt das Gütesiegel „Startklar für den Beruf“ und bewirbt sich erneut. Dazu gehören die Kooperation mit der BBS Friesoythe (seit 2016), die Berufsmesse in Bösel/Friesoythe (seit 2013), die ausgezeichnete Schülerfirma Pausenschmaus und eine rauchfreie Schule.</p>
+      <div class="btns"><a class="btn f" href="https://www.obs-boesel.de/wp-content/uploads/2024/08/Dokumentation-Guetesiegel-24-28-neu.pdf" target="_blank" rel="noopener">Dokumentation 24–28 ↗</a><a class="btn" href="partner.html">Unsere Partner →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="praktikum" data-theme="light" data-tint="#ffffff" data-name="Praktikum">
+  <div class="cta rv">
+    <h2 class="xw">Praktikum<br>geplant?</h2>
+    <div>
+      <p style="opacity:.7;line-height:1.6;margin-bottom:10px">Die Formulare für dein Betriebspraktikum und Berufsberatung durch die Agentur für Arbeit (Vechta) findest du hier.</p>
+      <div class="btns"><a class="btn f" href="https://www.obs-boesel.de/downloads/" target="_blank" rel="noopener">Formulare ↗</a><a class="btn" href="https://www.obs-boesel.de/berufsberater/" target="_blank" rel="noopener">Berufsberatung ↗</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>
