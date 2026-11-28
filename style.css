@@ -41,7 +41,7 @@ main{position:relative;z-index:2}
 .links{display:flex;flex:1}
 .links .cell{flex:1 1 auto;justify-content:space-between;padding:0 14px}
 .iserv{padding-right:3.2vw}
-@media (max-width:1250px){ .cell sup{display:none} }
+@media (max-width:1500px){ .cell sup{display:none} .links .cell{padding:0 11px;font-size:12px} }
 .links .cell.act::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent)}
 /* rolling label on hover */
 .roll{display:inline-block;position:relative;overflow:hidden;line-height:1.25;height:1.25em;vertical-align:middle}
@@ -59,7 +59,8 @@ body.menu-open .burger i::after{transform:translateY(-3.5px) rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:35;background:#08090a;color:#f1f0ec;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;
   clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
 body.menu-open .menu{clip-path:inset(0 0 0 0)}
-.menu a{font-size:clamp(40px,11vw,90px);padding:4px 0;display:block}
+.menu{overflow-y:auto;padding-top:80px;padding-bottom:30px}
+.menu a{font-size:clamp(20px,min(6.6vw,6.6vh),80px);padding:3px 0;display:block;white-space:nowrap}
 .menu a small{font-family:var(--mono);font-size:12px;color:#3ddc84;vertical-align:top;margin-right:12px}
 
 /* ---------- HUD ---------- */
@@ -231,11 +232,14 @@ h2.big{font-size:clamp(44px,8vw,150px)}
 .foot .base{display:flex;justify-content:space-between;margin-top:8vh;color:var(--mute);flex-wrap:wrap;gap:12px}
 
 /* ---------- responsive ---------- */
-@media (max-width:1000px){
+/* 9 pages need room: switch to the burger menu below 1200px */
+@media (max-width:1200px){
   .iserv{padding-right:18px}
   .links{display:none}
   .burger{display:flex}
   .brand{flex:1}
+}
+@media (max-width:1000px){
   .phero .intro,.grid2,.cta{grid-template-columns:1fr}
   .jump{justify-content:flex-start}
   .grid3,.grid4,.logos{grid-template-columns:1fr 1fr}
@@ -270,7 +274,7 @@ h1,h2,h3,.chip,.nm{overflow-wrap:break-word}
   .iserv b{width:18px;height:18px;font-size:10px}
   .burger{padding-right:5vw}
   .menu{padding:0 7vw}
-  .menu a{font-size:clamp(34px,11vw,60px)}
+  .menu a{font-size:clamp(20px,7.6vw,40px)}
 
   .phero{padding:14vh 5vw 8vh}
   .phero .eyebrow,.label{flex-wrap:wrap;gap:6px 20px}

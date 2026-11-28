@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernen & Auszeichnungen – OBS Bösel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  /* methods: numbered skill bars that fill when visible */
+  .skills{border-top:1px solid var(--line)}
+  .skill{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+  .skill h3{font-size:clamp(20px,2.4vw,40px);font-stretch:118%;font-weight:850;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+  .skill .bar{grid-column:2;height:3px;background:var(--line);position:relative;overflow:hidden;margin-top:12px}
+  .skill .bar i{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+  .skill.in .bar i{transform:scaleX(var(--w))}
+  .skill.rv{transform:none}
+
+  /* languages: big flags of text */
+  .lang{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .lang>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 22px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden;isolation:isolate}
+  .lang>div::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+  .lang>div:hover::before{transform:scaleY(1)}
+  .lang>div:hover{color:#08090a}
+  .lang>div:hover small{color:#08090a}
+  .lang b{font-size:clamp(46px,5vw,96px)}
+  .lang h3{font-size:clamp(20px,1.8vw,30px);font-stretch:118%;font-weight:850;text-transform:uppercase}
+  .lang small{color:var(--mute);line-height:1.5;font-family:var(--wide);font-size:15px;text-transform:none;letter-spacing:0;font-weight:400}
+
+  /* awards: cards flip to show the story */
+  .awards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1400px}
+  .aw{position:relative;aspect-ratio:3/4;cursor:pointer;transform-style:preserve-3d;transition:transform .9s var(--ease);border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+  .aw.on{transform:rotateY(180deg)}
+  .aw .f,.aw .bk{position:absolute;inset:0;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);overflow:hidden}
+  .aw .f{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .aw .f .yr{font-size:clamp(54px,5.4vw,104px);color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+  .aw .f h3{font-size:clamp(20px,1.7vw,30px);font-stretch:118%;font-weight:850;text-transform:uppercase;line-height:.95;letter-spacing:-.015em;hyphens:auto}
+  .aw .f .hint{color:var(--accent)}
+  .aw .bk{transform:rotateY(180deg);background:var(--fg);color:var(--bg)}
+  .aw .bk p{line-height:1.5;font-size:15px;font-weight:400;opacity:.85}
+  .aw .bk small{opacity:.6}
+  .aw:hover .f{border-color:var(--accent)}
+
+  .inf{font-size:clamp(70px,13vw,250px);line-height:.8}
+
+  @media (max-width:1000px){ .lang,.awards{grid-template-columns:1fr 1fr} }
+  @media (max-width:600px){
+    .lang>div{min-height:0;padding:22px 16px}
+    .lang b{font-size:40px}
+    .awards{gap:10px}
+    .aw .f,.aw .bk{padding:16px}
+    .aw .bk p{font-size:13px}
+    .aw .f h3{font-size:17px}
+    .skill{grid-template-columns:34px 1fr;gap:12px}
+    .skill h3{font-size:19px}
+  }
+  @media (max-width:420px){ .awards{grid-template-columns:1fr} .aw{aspect-ratio:4/3} }
+</style>
+</head>
+<body>
+<main>
+<header class="phero" data-theme="light" data-tint="#ffffff" data-name="Lernen">
+  <div class="eyebrow mono fade"><span>(03) Lernen</span><span>Unterricht, Konzepte, Auszeichnungen</span></div>
+  <h1 class="xw fit split">LERNEN</h1>
+  <div class="intro fade">
+    <p>Wie wir lernen: in Doppelstunden, mit festen Methoden, viel Leseförderung und vier Sprachen. Und warum die OBS dafür schon so oft ausgezeichnet wurde.</p>
+    <div class="jump"><a href="#methoden">Methoden</a><a href="#foerdern">Fördern & Fordern</a><a href="#sprachen">Sprachen</a><a href="#informatik">Informatik</a><a href="#auszeichnungen">Auszeichnungen</a></div>
+  </div>
+</header>
+
+<section id="methoden" data-theme="dark" data-tint="#3ddc84" data-name="Methoden">
+  <div class="label mono"><span>(A) Methoden</span><span>Klasse 5 – 10 · in allen Fächern</span></div>
+  <div class="grid2">
+    <h2 class="xw big rl"><span class="ln"><span>Lernen</span></span><span class="ln"><span class="o">lernen.</span></span></h2>
+    <p class="lead rv">Erfolgreiches Lernen braucht Methoden. Darum üben wir in jedem Jahrgang fünf Arbeitstechniken, die du für Schule, Ausbildung und Beruf brauchst. Sie sind fest in den Fachunterricht eingebaut.</p>
+  </div>
+  <div class="skills" style="margin-top:8vh" id="skills">
+    <div class="skill rv" style="--w:.92"><span class="mono muted">01</span><div><h3>Bibliothek & Internet</h3><div class="bar"><i></i></div></div></div>
+    <div class="skill rv" style="--w:.78"><span class="mono muted">02</span><div><h3>Protokolle & Referate</h3><div class="bar"><i></i></div></div></div>
+    <div class="skill rv" style="--w:.86"><span class="mono muted">03</span><div><h3>Text & Tabellen</h3><div class="bar"><i></i></div></div></div>
+    <div class="skill rv" style="--w:.7"><span class="mono muted">04</span><div><h3>Vorträge halten</h3><div class="bar"><i></i></div></div></div>
+    <div class="skill rv" style="--w:.95"><span class="mono muted">05</span><div><h3>Präsentieren mit Medien</h3><div class="bar"><i></i></div></div></div>
+  </div>
+</section>
+
+<section id="foerdern" data-theme="light" data-tint="#ffc83d" data-name="Fördern & Fordern">
+  <div class="label mono"><span>(B) Fördern & Fordern</span><span>Für alle das passende Niveau</span></div>
+  <h2 class="xw big rl"><span class="ln"><span>Mehr Hilfe.</span></span><span class="ln"><span class="o">Mehr Heraus&shy;forderung.</span></span></h2>
+  <div class="grid3" style="margin-top:8vh">
+    <div class="box tilt rv"><span class="mono num">Fördern</span><h3>Förder&shy;kurse</h3><p>Am Nachmittag gibt es Förderkurse in den Hauptfächern – für alle, die noch Unterstützung brauchen.</p></div>
+    <div class="box tilt rv"><span class="mono num">Fördern</span><h3>Hausaufgaben&shy;hilfe</h3><p>Hausaufgaben mit professioneller Hilfe erledigen. Eltern bekommen Tipps, wie sie zu Hause unterstützen können.</p></div>
+    <div class="box tilt rv"><span class="mono num">Fordern</span><h3>Wettbewerbe & Zertifikate</h3><p>Jedes Jahr Leistungswettbewerbe. In Englisch und Französisch gibt es Zertifikatskurse auf höherem Niveau.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:12vh;align-items:end">
+    <div class="rv">
+      <p class="mono muted" style="margin-bottom:14px">Lesen macht stark</p>
+      <div class="inf xw"><span class="count" data-to="150">0</span></div>
+      <p class="mono muted" style="margin-top:10px">Projektschulen in Niedersachsen – wir sind dabei</p>
+    </div>
+    <div class="rv">
+      <p class="lead">Seit 2020/21 nimmt die OBS am Landesprogramm „Lesen macht stark“ teil. Lehrkräfte wurden zu Lesecoaches ausgebildet.</p>
+      <div class="box" style="margin-top:24px"><ul><li>Lesemappe für alle in Klasse 5 – drei Jahre lang</li><li>Wöchentliche Lesestunde</li><li>Autorenlesung & Vorlesewettbewerb</li><li>Eigene Bücher vorstellen, Schülerbücherei kennenlernen</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="sprachen" data-theme="dark" data-tint="#50dcff" data-name="Sprachen">
+  <div class="label mono"><span>(C) Sprachen</span><span>Hello · Bonjour · Hola</span></div>
+  <h2 class="xw big rl" style="margin-bottom:8vh"><span class="ln"><span>Vier</span></span><span class="ln"><span class="o">Sprachen.</span></span></h2>
+  <div class="lang rv">
+    <div><b class="xw">EN</b><div><h3>Englisch</h3><small>Ab Klasse 5 für alle. Zertifikatskurse für Fortgeschrittene.</small></div></div>
+    <div><b class="xw">FR</b><div><h3>Französisch</h3><small>Als Wahlpflichtkurs, auch mit Zertifikat. Anmeldung über das Formular im Service.</small></div></div>
+    <div><b class="xw">ES</b><div><h3>Spanisch</h3><small>Für Sprachbegabte ab Jahrgang 9 im Wahlpflichtbereich.</small></div></div>
+    <div><b class="xw">TELC</b><div><h3>Sprach&shy;zertifikat</h3><small>Die TELC-AG legt eine echte Prüfung ab – mit Sprachreisen nach Dublin und Hastings.</small></div></div>
+  </div>
+</section>
+
+<section id="informatik" data-theme="light" data-tint="#ffffff" data-name="Informatik">
+  <div class="label mono"><span>(D) Informatik & Digitales</span><span>Digitale Schule · Fobizz Schule</span></div>
+  <div class="grid2">
+    <h2 class="xw big rl"><span class="ln"><span>Informatik</span></span><span class="ln"><span class="o">für alle.</span></span></h2>
+    <div class="rv">
+      <p class="lead">Informatik wird an der OBS Pflichtfach. Dazu gibt es moderne IT-Räume, ein Medienkonzept nach den KMK-Kompetenzen und ein Kollegium, das sich ständig digital fortbildet.</p>
+      <div class="btns"><a class="btn f" href="schulleben.html#digital">Digitales Lernen</a><a class="btn" href="schulleben.html#medienscouts">Medienscouts</a></div>
+    </div>
+  </div>
+  <div class="stats4 rv" style="margin-top:10vh">
+    <div><b class="xw"><span class="count" data-to="38">0</span></b><small class="mono">„Digitale Schulen“ in NDS, eine davon wir</small></div>
+    <div><b class="xw"><span class="count" data-to="6">0</span></b><small class="mono">KMK-Kompetenz&shy;bereiche</small></div>
+    <div><b class="xw"><span class="count" data-to="1">0</span></b><small class="mono">Pflichtfach Informatik</small></div>
+    <div><b class="xw"><span class="count" data-to="408">0</span></b><small class="mono">Raum der Medienscouts</small></div>
+  </div>
+</section>
+
+<section id="auszeichnungen" data-theme="dark" data-tint="#ffc83d" data-name="Auszeichnungen">
+  <div class="label mono"><span>(E) Auszeichnungen</span><span>Tippe eine Karte an</span></div>
+  <h2 class="xw big rl" style="margin-bottom:8vh"><span class="ln"><span>Ausge&shy;</span></span><span class="ln"><span class="o">zeichnet.</span></span></h2>
+  <div class="awards" id="awards"></div>
+</section>
+</main>
+
+<script>
+const AW = [
+  ['5×','Umweltschule in Europa','Schon fünfmal ausgezeichnet als „Umweltschule in Europa – Internationale Agenda 21-Schule“. Mit Schulgarten, Kräuterspirale, Hochbeeten und Pfandflaschen-Aktion.','Deutsche Gesellschaft für Umwelterziehung'],
+  ['38','Digitale Schule','Eine von 38 Schulen in Niedersachsen mit der Auszeichnung „Digitale Schule“. Dafür brauchte es ein starkes Medienkonzept und einen bundesweiten Kriterienkatalog.','Landesweit'],
+  ['IT','Fobizz Schule','Das Kollegium hat viele Fortbildungsstunden in digitaler Bildung gemacht – zusätzlich zum Unterricht.','Fortbildung'],
+  ['2002','Startklar für den Beruf','Seit 2002 trägt die OBS das Gütesiegel für besonders gute Berufsorientierung.','Gütesiegel'],
+  ['150','Lesen macht stark','Pilotschule im Landesprogramm für bessere Lesekompetenz – mit Lesecoaches und Lesemappen.','Seit 2020/21'],
+  ['GO','Sportfreundliche Schule','Viel Sport im Alltag: BIB-Arena, Basketballplatz, Streetball, Karate und Sport-AGs.','Sport'],
+  ['∞','Schule ohne Rassismus','Schule ohne Rassismus – Schule mit Courage. Wir stehen für Toleranz und Zivilcourage.','Courage'],
+  ['ABC','TELC','Echte Sprachzertifikate in der TELC-AG, dazu Fahrten nach Irland und England.','Sprachen'],
+];
+document.getElementById('awards').innerHTML = AW.map(([y,n,t,s]) => `
+  <button class="aw rv" aria-label="${n}: Details zeigen">
+    <div class="f"><span class="yr xw">${y}</span><div><h3>${n}</h3><span class="mono hint">Umdrehen ↻</span></div></div>
+    <div class="bk"><small class="mono">${s}</small><p>${t}</p><span class="mono">Zurück ↻</span></div>
+  </button>`).join('');
+document.getElementById('awards').addEventListener('click', e => { const c = e.target.closest('.aw'); if (c) c.classList.toggle('on'); });
+</script>
+<script src="site.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

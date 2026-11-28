@@ -5,9 +5,12 @@ const PAGES = [
   ['index.html', 'Start'],
   ['ueber-uns.html', 'Über uns'],
   ['schulleben.html', 'Schulleben'],
+  ['lernen.html', 'Lernen'],
   ['zukunft.html', 'Zukunft'],
+  ['hilfe.html', 'Hilfe'],
   ['partner.html', 'Partner'],
   ['service.html', 'Service'],
+  ['kontakt.html', 'Kontakt'],
 ];
 const here = (location.pathname.split('/').pop() || 'index.html');
 const LOGO = 'https://www.obs-boesel.de/wp-content/uploads/2022/09/neues_Logo22_23-removebg-preview.png';
@@ -35,7 +38,7 @@ if (!document.body.dataset.nofoot) document.querySelector('main').insertAdjacent
   <div class="fw xw fit split">KOMM VORBEI.</div>
   <div class="cols">
     <div><small class="mono">Adresse</small><span>Oberschule Bösel<br>Auf dem Rahe 2<br>26219 Bösel</span></div>
-    <div><small class="mono">Kontakt</small><a href="tel:+494494919613">04494 / 919 613</a><a href="mailto:obs-boesel@obs-boesel.de">obs-boesel@obs-boesel.de</a></div>
+    <div><small class="mono">Kontakt</small><a href="tel:+494494919613">04494 / 919 613</a><a href="mailto:obs-boesel@obs-boesel.de">obs-boesel@obs-boesel.de</a><a href="kontakt.html#anfahrt">Anfahrt →</a><a href="hilfe.html#notfall">Hilfe & Notfall →</a></div>
     <div><small class="mono">Seiten</small>${PAGES.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</div>
     <div><small class="mono">Online</small><a href="https://www.instagram.com/obs.boesel/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://boeschu.de/iserv/login" target="_blank" rel="noopener">IServ ↗</a><a href="https://www.obs-boesel.de/" target="_blank" rel="noopener">Alte Website ↗</a></div>
   </div>
