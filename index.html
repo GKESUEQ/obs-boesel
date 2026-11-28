@@ -77,6 +77,35 @@
     .hs .head{flex-direction:column;align-items:flex-start;gap:12px}
     .pages .row{grid-template-columns:44px 1fr auto}
   }
+  .hero{height:100svh;grid-template-columns:minmax(0,1fr)}
+  @media (max-width:600px){
+    .hero{min-height:560px;padding:0 5vw}
+    .hero-mid{padding-top:12vh;gap:28px}
+    .hero h1{font-size:clamp(30px,9vw,40px)}
+    .hero p{font-size:15px}
+    .stats{gap:28px}
+    .stats b{font-size:42px}
+    .marquee{margin:4vh 0}
+    .track span{padding:0 20px;gap:40px}
+    .facts b{font-size:40px}
+    .facts div:nth-child(odd){padding-right:12px}
+    .facts div:nth-child(even){padding-left:12px}
+    .hs{height:360vh}
+    .hs .head{top:10vh;left:5vw;right:5vw}
+    .hs .head h2{font-size:40px}
+    .hs .head p{font-size:14px}
+    .htrack{margin-top:18vh;gap:18px;padding-left:60vw}
+    .hc{width:min(68vw,300px)}
+    .filters button{padding:14px 14px;font-size:11px;flex:1 1 auto;justify-content:center}
+    .pages .row{grid-template-columns:34px 1fr auto}
+    .pages .row h3{font-size:clamp(28px,9vw,44px)}
+  }
+  @media (min-width:1800px){
+    .hero p{font-size:clamp(17px,1vw,28px)}
+    .hero h1{font-size:clamp(44px,2.6vw,80px)}
+    .card .b{padding:30px}
+    .card h3{font-size:clamp(26px,1.5vw,44px)}
+  }
 </style>
 </head>
 <body data-sphere="on">
@@ -205,8 +234,9 @@ function gallery(){
   htrack.style.transform = `translateX(${-p * (htrack.scrollWidth - innerWidth * .5)}px)`;
   bgWord.style.transform = `translate(${-p * 60}vw,-50%)`;
   if (reduce) return;
+  const k = innerWidth < 700 ? .45 : 1; // phones: gentler tilt so cards stay readable
   for (const c of cards) {
-    const b = c.getBoundingClientRect(), d = ((b.left + b.width/2) - innerWidth/2) / innerWidth;
+    const b = c.getBoundingClientRect(), d = k * ((b.left + b.width/2) - innerWidth/2) / innerWidth;
     c.style.transform = `rotateY(${-d*38}deg) translateZ(${-Math.abs(d)*260}px) translateY(${d*d*80}px)`;
     c.firstElementChild.style.transform = `scale(1.15) translateX(${d*-8}%)`;
   }

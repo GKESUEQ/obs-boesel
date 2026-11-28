@@ -8,8 +8,9 @@
 }
 body.dark{ --bg:#08090a; --fg:#f1f0ec; --mute:rgba(241,240,236,.55); --line:rgba(241,240,236,.14); --card:rgba(255,255,255,.04); }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--wide);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+/* clip sideways overflow on html AND body: phones otherwise widen the page to fit rotated/wide elements */
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--wide);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;
   transition:background-color .8s cubic-bezier(.6,0,.2,1),color .8s cubic-bezier(.6,0,.2,1)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -249,7 +250,128 @@ h2.big{font-size:clamp(44px,8vw,150px)}
   .row{grid-template-columns:44px 1fr}
   .row .c{display:none}
 }
-@media (max-width:600px){ .grid3,.grid4,.logos{grid-template-columns:1fr} .hud-r{display:none} }
+/* small screens: hero heights follow the visible screen, not the area behind the address bar */
+.phero{min-height:100svh}
+/* long German words wrap instead of pushing the page wider */
+h1,h2,h3,.chip,.nm{overflow-wrap:break-word}
+.box h3,.row h3,.tli h3,.sc .txt h3,.logo .nm,.firm h3,.card h3,details summary{hyphens:auto;-webkit-hyphens:auto}
+.foot .cols a,.ms-card .room b{overflow-wrap:anywhere}
+/* grid/flex children may shrink below their longest word */
+.row>*,.tli>*,.grid2>*,.grid3>*,.grid4>*,.firm>*,.sc>*,.cta>*,.foot .cols>*,.phero .intro>*,.chips{min-width:0}
+
+/* ---------- phones ---------- */
+@media (max-width:600px){
+  section{padding:11vh 5vw}
+  .nav{height:54px}
+  .brand{padding-left:5vw;padding-right:14px}
+  .brand .lg{height:32px}
+  .cell{padding:0 14px;font-size:12px}
+  .iserv{padding-right:14px;gap:8px}
+  .iserv b{width:18px;height:18px;font-size:10px}
+  .burger{padding-right:5vw}
+  .menu{padding:0 7vw}
+  .menu a{font-size:clamp(34px,11vw,60px)}
+
+  .phero{padding:14vh 5vw 8vh}
+  .phero .eyebrow,.label{flex-wrap:wrap;gap:6px 20px}
+  .phero .intro{gap:30px;margin-top:4vh}
+  .label{margin-bottom:5vh}
+
+  .btn{font-size:12px}
+  .btn>.roll{padding:0 14px}
+  .btn .ar{width:44px;height:44px;font-size:16px}
+  .btns{gap:10px}
+
+  .grid3,.grid4{grid-template-columns:1fr}
+  .grid2{gap:40px}
+  .box{padding:22px}
+  .stats4 div{padding:24px 12px 20px 0}
+  .stats4 div+div{padding-left:12px}
+  .stats4 div:nth-child(3){padding-left:0}
+  .stats4 div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+
+  .chip{font-size:clamp(20px,6.4vw,30px);max-width:100%;hyphens:auto;-webkit-hyphens:auto}
+  body details summary{font-size:20px;gap:14px}
+  .row{grid-template-columns:34px 1fr;gap:12px;padding:16px 0}
+  .row h3{font-size:clamp(20px,6.4vw,30px)}
+
+  .sc{top:10vh;height:80vh;grid-template-rows:40% 1fr}
+  .sc .txt{padding:22px 20px;gap:12px;justify-content:flex-start}
+  .sc .txt h3{font-size:clamp(22px,7.2vw,38px)}
+  .sc .txt p{font-size:15px}
+
+  .tl::before,.tl .prog{left:38px}
+  .tli{grid-template-columns:38px 1fr;gap:0 22px;padding-bottom:7vh}
+  .tli .dot{left:32px}
+  .tli .yr{font-size:22px;padding-right:12px}
+
+  .day{height:96px}
+  .day .blk{padding:0 6px}
+  .day .blk small{display:none}
+  .day .blk b{font-size:11px}
+
+  .logos{grid-template-columns:1fr 1fr}
+  .logo{aspect-ratio:auto;padding:18px 10px;gap:10px}
+  .logo .plate{width:100%;height:80px}
+  .logo .nm{font-size:15px}
+  .logo small{font-size:10px}
+
+  .cta{padding:7vh 6vw;gap:30px}
+  .foot{padding:10vh 5vw 12vh}
+  .foot .cols{grid-template-columns:1fr;gap:28px}
+
+  .hud,.hud-r{display:none}
+}
+
+/* ---------- touch screens: no sticky hover fills after a tap ---------- */
+@media (hover:none){
+  .cell:hover::before,.btn:hover::before,.row:hover::before{transform:scaleY(0)}
+  .cell:hover,.row:hover,.row:hover .n,.row:hover .c{color:inherit}
+  .btn:hover{color:var(--fg)}
+  .btn.f:hover{color:var(--bg)}
+  .cta .btn:hover{color:var(--bg)}
+  .cta .btn.f:hover{color:var(--fg)}
+  .row:hover{padding-left:0}
+  .btn:hover .roll>span,.cell:hover .roll>span{transform:none}
+  .btn:hover .ar{transform:none}
+  .chip:hover{transform:none}
+  .logo:hover .plate{transform:none}
+  .logo .plate img{filter:none}
+  .btn:active::before,.cell:active::before,.row:active::before{transform:scaleY(1)}
+}
+
+/* ---------- TV / remote and keyboard: visible focus ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---------- big screens and TVs ---------- */
+@media (min-width:1800px){
+  .nav{height:70px}
+  .cell{font-size:15px;padding:0 22px}
+  .cell sup{margin-top:21px;font-size:10px}
+  .brand .lg{height:44px}
+  .iserv b{width:26px;height:26px;font-size:14px}
+  .mono{font-size:14px}
+  .btn{font-size:17px}
+  .btn>.roll{padding:0 26px}
+  .btn .ar{width:62px;height:62px;font-size:22px}
+  .lead,.phero .intro p{font-size:clamp(24px,1.35vw,40px)}
+  .jump a{font-size:19px;padding:16px 0}
+  .box{padding:38px}
+  .box p,.box li,.tli p,.firm p,.card p,details p{font-size:clamp(18px,.95vw,28px)}
+  .hud .bar{width:180px}
+}
+@media (min-width:2600px){
+  .nav{height:96px}
+  .cell{font-size:21px;padding:0 30px}
+  .cell sup{margin-top:28px;font-size:13px}
+  .brand .lg{height:62px}
+  .mono{font-size:19px}
+  .btn{font-size:24px}
+  .btn>.roll{padding:0 36px}
+  .btn .ar{width:86px;height:86px;font-size:30px}
+  .jump a{font-size:26px;padding:22px 0}
+  .foot .cols a,.foot .cols span{font-size:26px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.rl .ln>span,.split .ch,.fade{opacity:1!important;transform:none!important}

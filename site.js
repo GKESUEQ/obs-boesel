@@ -56,6 +56,8 @@ document.querySelector('.burger').addEventListener('click', () => document.body.
 /* ---------- page transitions ---------- */
 const wipe = document.getElementById('wipe');
 if (!reduce) { wipe.classList.add('out'); }
+// safety net: if a device skips the CSS animation (power saving, old TV browser), never leave the page covered
+setTimeout(() => wipe.classList.remove('out'), 1200);
 document.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   const href = a.getAttribute('href');
