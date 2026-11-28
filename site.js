@@ -29,7 +29,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 </nav>
 <div class="menu xw">${PAGES.map(([h, n], i) => `<a href="${h}"><small>0${i + 1}</small>${n}</a>`).join('')}</div>
 <div class="hud mono"><span id="secNum">01</span><span class="bar"><b id="prog"></b></span><span id="secName">Start</span></div>
-<div class="hud-r mono">Auf dem Rahe 2 · Bösel</div>
+<a class="tag-unoff mono" href="https://www.obs-boesel.de/" target="_blank" rel="noopener" title="Die offizielle Website ist obs-boesel.de"><i></i><span>Inoffizielles Schülerprojekt</span><span class="long"> · Offizielle Seite: obs-boesel.de ↗</span></a>
 <div class="wipe xw" id="wipe"></div>`);
 
 if (!document.body.dataset.nofoot) document.querySelector('main').insertAdjacentHTML('beforeend', `
@@ -42,7 +42,7 @@ if (!document.body.dataset.nofoot) document.querySelector('main').insertAdjacent
     <div><small class="mono">Seiten</small>${PAGES.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</div>
     <div><small class="mono">Online</small><a href="https://www.instagram.com/obs.boesel/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://boeschu.de/iserv/login" target="_blank" rel="noopener">IServ ↗</a><a href="https://www.obs-boesel.de/" target="_blank" rel="noopener">Alte Website ↗</a></div>
   </div>
-  <div class="base mono"><span>© 2026 Oberschule Bösel</span><span>Schülerprojekt – Redesign-Konzept</span></div>
+  <div class="base mono"><span>Inoffizielles Schülerprojekt – Redesign-Konzept, nicht von der Schule veröffentlicht</span><span>Inhalte und Bilder: <a href="https://www.obs-boesel.de/" target="_blank" rel="noopener" style="text-decoration:underline">obs-boesel.de</a> · verbindlich ist nur die offizielle Website</span></div>
 </footer>`);
 
 /* ---------- buttons: rolling label + separate arrow box ---------- */

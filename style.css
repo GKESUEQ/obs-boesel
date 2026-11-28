@@ -69,6 +69,12 @@ body.menu-open .menu{clip-path:inset(0 0 0 0)}
 .hud .bar b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
 .hud-r{position:fixed;right:3.2vw;bottom:26px;z-index:30;mix-blend-mode:difference;color:#fff}
 
+/* ---------- "unofficial" label: always on screen, on every page ---------- */
+.tag-unoff{position:fixed;right:3.2vw;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;padding:9px 14px;
+  background:#ffc83d;color:#08090a;border-radius:3px;font-size:11px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tag-unoff i{width:8px;height:8px;border-radius:50%;background:#08090a}
+.tag-unoff:hover{background:#fff}
+
 /* ---------- page wipe ---------- */
 .wipe{position:fixed;inset:0;z-index:100;background:#08090a;pointer-events:none;transform:scaleY(0);transform-origin:bottom;display:grid;place-items:center;color:#f1f0ec}
 .wipe.in{transition:transform .55s var(--ease);transform:scaleY(1)}
@@ -325,6 +331,8 @@ h1,h2,h3,.chip,.nm{overflow-wrap:break-word}
   .foot .cols{grid-template-columns:1fr;gap:28px}
 
   .hud,.hud-r{display:none}
+  .tag-unoff{right:auto;left:50%;transform:translateX(-50%);bottom:12px;font-size:10px;padding:7px 12px;white-space:nowrap}
+  .tag-unoff .long{display:none}
 }
 
 /* ---------- touch screens: no sticky hover fills after a tap ---------- */
