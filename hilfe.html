@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <style>
   /* "who helps me?" picker */
@@ -141,12 +141,12 @@ function show(i) {
   qs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
   ans.classList.remove('swap'); void ans.offsetWidth; ans.classList.add('swap');
   ans.innerHTML = `<small class="mono">Am besten hilft dir</small><h3 class="xw">${who}</h3><p>${txt}</p><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol><div class="go"><a class="btn" href="${href}">${label}</a></div>`;
-  const b = ans.querySelector('.btn'); b.innerHTML = window.__roll(label) + `<span class="ar">${href.startsWith('#') ? '↓' : '→'}</span>`;
+  const b = ans.querySelector('.btn'); b.innerHTML = window.__roll(label) + `<span class="ar"><i>${href.startsWith('#') ? '↓' : '→'}</i></span>`;
 }
 qs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
 </script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script>show(0);</script>
-<script type="module" src="chain.js?v=6"></script>
+<script type="module" src="chain.js?v=7"></script>
 </body>
 </html>

@@ -111,8 +111,10 @@ h2.big{font-size:clamp(44px,8vw,150px)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
 .btn:hover::before{transform:scaleY(1)}
 .btn:hover{color:var(--bg)}
-.btn .ar{width:50px;height:50px;display:grid;place-items:center;border-left:1.5px solid currentColor;font-size:18px;transition:transform .5s var(--ease)}
-.btn:hover .ar{transform:rotate(-45deg)}
+/* only the arrow glyph turns on hover; the box and its left border stay put */
+.btn .ar{width:50px;height:50px;display:grid;place-items:center;border-left:1.5px solid currentColor;font-size:18px}
+.btn .ar i{font-style:normal;display:block;transition:transform .5s var(--ease)}
+.btn:hover .ar i{transform:rotate(-45deg)}
 .btn.f{background:var(--fg);color:var(--bg)}
 .btn.f::before{background:var(--accent)}
 .btn.f:hover{color:#08090a}
@@ -342,7 +344,7 @@ h1,h2,h3,.chip,.nm{overflow-wrap:break-word}
   .cta .btn.f:hover{color:var(--fg)}
   .row:hover{padding-left:0}
   .btn:hover .roll>span,.cell:hover .roll>span{transform:none}
-  .btn:hover .ar{transform:none}
+  .btn:hover .ar i{transform:none}
   .chip:hover{transform:none}
   .logo:hover .plate{transform:none}
   .logo .plate img{filter:none}

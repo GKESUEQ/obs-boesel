@@ -51,7 +51,7 @@ document.querySelectorAll('.btn').forEach(b => {
   let t = b.textContent.trim();
   const m = t.match(/\s*([↓→↗])$/); if (m) t = t.slice(0, -m[0].length);
   const ar = m ? m[1] : (b.target === '_blank' ? '↗' : href.startsWith('#') ? '↓' : href.startsWith('tel') || href.startsWith('mailto') ? '↗' : '→');
-  b.innerHTML = roll(t) + `<span class="ar">${ar}</span>`;
+  b.innerHTML = roll(t) + `<span class="ar"><i>${ar}</i></span>`;
 });
 
 document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
